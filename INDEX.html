@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The First Sip</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #f5f0e6;
+    color: #5a3a2e;
+}
+
+/* HEADER */
+header {
+    text-align: center;
+    padding: 40px;
+}
+
+h1 {
+    font-size: 50px;
+    margin: 0;
+}
+
+.subtitle {
+    font-size: 18px;
+    margin-top: 10px;
+}
+
+/* GRID */
+.container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    padding: 20px;
+}
+
+/* CARD */
+.card {
+    background: #e8dccb;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.card img {
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    cursor: pointer;
+}
+
+.card h3 {
+    margin: 5px 0;
+}
+
+.price {
+    font-weight: bold;
+}
+
+button {
+    background: #5a3a2e;
+    color: #f5f0e6;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+}
+
+.qty {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+/* CART */
+#cart {
+    position: fixed;
+    bottom: 10px;
+    left: 10px;
+    background: #e8dccb;
+    padding: 15px;
+    border-radius: 10px;
+    width: 250px;
+}
+
+/* REVIEWS */
+.reviews {
+    padding: 20px;
+}
+
+.review-box {
+    background: #e8dccb;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 10px;
+}
+
+input {
+    width: 100%;
+    padding: 8px;
+    margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>The First Sip</h1>
+    <div class="subtitle">Everything starts here</div>
+</header>
+
+<div class="container">
+
+    <!-- AMERICANO -->
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348"
+             onclick="changeQty('americano', 1)">
+
+        <h3>Americano</h3>
+        <p>Espresso diluted with hot water.</p>
+        <p class="price">$4.00</p>
+
+        <div class="qty">
+            <button onclick="changeQty('americano', -1)">-</button>
+            <span id="americano">0</span>
+            <button onclick="changeQty('americano', 1)">+</button>
+        </div>
+    </div>
+
+    <!-- LATTE -->
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1561047029-3000c68339ca"
+             onclick="changeQty('latte', 1)">
+
+        <h3>Latte</h3>
+        <p>Espresso with a large amount of steamed milk and a small foam layer.</p>
+        <p class="price">$6.00</p>
+
+        <div class="qty">
+            <button onclick="changeQty('latte', -1)">-</button>
+            <span id="latte">0</span>
+            <button onclick="changeQty('latte', 1)">+</button>
+        </div>
+    </div>
+
+    <!-- CAPPUCCINO -->
+    <div class="card">
+        <img src="https://fr.wikipedia.org/wiki/Cappuccino_%28caf%C3%A9%29"
+             onclick="changeQty('Cappuccino', 1)">
+             
+        <h3>Cappuccino</h3>
+        <p>Equal parts espresso, steamed milk, and milk foam.</p>
+        <p class="price">$4.50</p>
+
+        <div class="qty">
+            <button onclick="changeQty('cappuccino', -1)">-</button>
+            <span id="cappuccino">0</span>
+            <button onclick="changeQty('cappuccino', 1)">+</button>
+        </div>
+    </div>
+
+    <!-- ESPRESSO -->
+    <div class="card">
+        <h3>Espresso</h3>
+        <p>A concentrated, strong shot.</p>
+        <p class="price">$5.00</p>
+
+        <div class="qty">
+            <button onclick="changeQty('espresso', -1)">-</button>
+            <span id="espresso">0</span>
+            <button onclick="changeQty('espresso', 1)">+</button>
+        </div>
+    </div>
+
+    <!-- MACCHIATO -->
+    <div class="card">
+        <h3>Macchiato</h3>
+        <p>Espresso “stained” with a small dollop of milk foam.</p>
+        <p class="price">$5.00</p>
+
+        <div class="qty">
+            <button onclick="changeQty('macchiato', -1)">-</button>
+            <span id="macchiato">0</span>
+            <button onclick="changeQty('macchiato', 1)">+</button>
+        </div>
+    </div>
+
+    <!-- MOCHA -->
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772"
+             onclick="changeQty('mocha', 1)">
+
+        <h3>Mocha</h3>
+        <p>A latte mixed with chocolate syrup or powder.</p>
+        <p class="price">$6.00</p>
+
+        <div class="qty">
+            <button onclick="changeQty('mocha', -1)">-</button>
+            <span id="mocha">0</span>
+            <button onclick="changeQty('mocha', 1)">+</button>
+        </div>
+    </div>
+
+    <!-- CAFÉ AU LAIT -->
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93"
+             onclick="changeQty('cafe', 1)">
+
+        <h3>Café au Lait</h3>
+        <p>Brewed coffee with warm milk.</p>
+        <p class="price">$2.00</p>
+
+        <div class="qty">
+            <button onclick="changeQty('cafe', -1)">-</button>
+            <span id="cafe">0</span>
+            <button onclick="changeQty('cafe', 1)">+</button>
+        </div>
+    </div>
+
+    <!-- BLACK COFFEE -->
+    <div class="card">
+        <h3>Black Coffee</h3>
+        <p>Simple brewed coffee beverage.</p>
+        <p class="price">$5.00</p>
+
+        <div class="qty">
+            <button onclick="changeQty('black', -1)">-</button>
+            <span id="black">0</span>
+            <button onclick="changeQty('black', 1)">+</button>
+        </div>
+    </div>
+
+    <!-- ICED COFFEE -->
+    <div class="card">
+        <h3>Iced Coffee</h3>
+        <p>Coffee poured over ice.</p>
+        <p class="price">$4.50</p>
+
+        <div class="qty">
+            <button onclick="changeQty('iced', -1)">-</button>
+            <span id="iced">0</span>
+            <button onclick="changeQty('iced', 1)">+</button>
+        </div>
+    </div>
+
+</div>
+
+<!-- CART -->
+<div id="cart">
+<h3>Shopping Cart</h3>
+<div id="cartItems"></div>
+</div>
+
+<!-- REVIEWS -->
+<div class="reviews">
+    <h2>Customer Reviews</h2>
+
+    <div class="review-box">Mia: The coffee quality is incredible!</div>
+    <div class="review-box">John: Very cozy atmosphere.</div>
+    <div class="review-box">Sara: Best latte ever.</div>
+
+    <input placeholder="Write your review...">
+</div>
+
+<script>
+let cart = {
+    americano: 0,
+    latte: 0,
+    cappuccino: 0,
+    espresso: 0,
+    macchiato: 0,
+    mocha: 0,
+    cafe: 0,
+    black: 0,
+    iced: 0
+};
+
+function changeQty(item, value) {
+    cart[item] += value;
+    if (cart[item] < 0) cart[item] = 0;
+
+    document.getElementById(item).innerText = cart[item];
+    updateCart();
+}
+
+function updateCart() {
+    let output = "";
+    for (let item in cart) {
+        if (cart[item] > 0) {
+            output += `<p>${item}: ${cart[item]}</p>`;
+        }
+    }
+    document.getElementById("cartItems").innerHTML = output;
+}
+</script>
+
+</body>
+</html>
